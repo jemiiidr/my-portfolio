@@ -1,19 +1,17 @@
 export default function Loading() {
 	return (
-		<main className="min-h-screen bg-void px-6 py-32 text-cream">
-			<section className="mx-auto max-w-6xl">
-				<div className="mb-8 h-4 w-40 rounded-full bg-cream/20" />
-
-				<div className="space-y-4">
-					<div className="h-16 w-full max-w-4xl rounded-2xl bg-cream/10" />
-					<div className="h-16 w-full max-w-3xl rounded-2xl bg-cream/10" />
-					<div className="h-16 w-full max-w-5xl rounded-2xl bg-cream/10" />
+		<main className="grid min-h-screen place-items-center bg-blk1 text-logic">
+			<section className="animate-[loader-fade_700ms_ease-out_both] text-center">
+				<div className="mx-auto grid size-20 place-items-center rounded-full bg-logic text-blk1">
+					<span className="text-2xl font-black tracking-[-0.08em]">JD</span>
 				</div>
 
-				<div className="mt-12 grid gap-5 md:grid-cols-3">
-					<div className="h-48 rounded-3xl bg-cream/10" />
-					<div className="h-48 rounded-3xl bg-cream/10" />
-					<div className="h-48 rounded-3xl bg-cream/10" />
+				<p className="mt-6 text-xs font-black uppercase tracking-[0.4em]">
+					Loading
+				</p>
+
+				<div className="mx-auto mt-5 h-1 w-40 overflow-hidden rounded-full bg-logic/20">
+					<div className="h-full w-1/2 animate-pulse rounded-full bg-logic" />
 				</div>
 			</section>
 		</main>
