@@ -27,7 +27,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
 	return (
 		<main className="min-h-screen bg-blk2 text-cream">
-			
 			<ProjectCarousel images={project.images} />
 
 			<section className="bg-blk2 px-6 py-14 md:px-12">

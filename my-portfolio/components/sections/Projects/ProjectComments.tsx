@@ -17,7 +17,10 @@ export default function ProjectComments({ projectSlug }: ProjectCommentsProps) {
 	const [page, setPage] = useState(1);
 	const [isSubmitting, setIsSubmitting] = useState(false);
 
-	const totalPages = Math.max(1, Math.ceil(comments.length / COMMENTS_PER_PAGE));
+	const totalPages = Math.max(
+		1,
+		Math.ceil(comments.length / COMMENTS_PER_PAGE),
+	);
 
 	const paginatedComments = useMemo(() => {
 		const start = (page - 1) * COMMENTS_PER_PAGE;
@@ -26,7 +29,9 @@ export default function ProjectComments({ projectSlug }: ProjectCommentsProps) {
 
 	useEffect(() => {
 		async function loadComments() {
-			const response = await fetch(`/api/project-comments?projectSlug=${projectSlug}`);
+			const response = await fetch(
+				`/api/project-comments?projectSlug=${projectSlug}`,
+			);
 			const data = (await response.json()) as ProjectComment[];
 			setComments(data);
 		}

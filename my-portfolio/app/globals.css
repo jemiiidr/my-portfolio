@@ -70,8 +70,6 @@ body {
 	color: var(--cream);
 }
 
-
-
 @keyframes contact-fade-up {
 	from {
 		opacity: 0;
@@ -171,8 +169,6 @@ body {
 	background: var(--heart);
 }
 
-
-
 /* For autofill on contact form */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
@@ -180,8 +176,8 @@ input:-webkit-autofill:focus,
 textarea:-webkit-autofill,
 textarea:-webkit-autofill:hover,
 textarea:-webkit-autofill:focus {
-  -webkit-text-fill-color: var(--cream);
-  caret-color: var(--cream);
-  box-shadow: 0 0 0 1000px var(--blk1) inset;
-  transition: background-color 9999s ease-in-out 0s;
+	-webkit-text-fill-color: var(--cream);
+	caret-color: var(--cream);
+	box-shadow: 0 0 0 1000px var(--blk1) inset;
+	transition: background-color 9999s ease-in-out 0s;
 }

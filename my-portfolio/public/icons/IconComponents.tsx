@@ -10,6 +10,7 @@ export function CarouselArrowIcon({
 }: CarouselArrowIconProps) {
 	return (
 		<svg
+			aria-hidden="true"
 			width="16"
 			height="29"
 			viewBox="0 0 16 29"

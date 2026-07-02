@@ -1,12 +1,7 @@
 // src/components/sections/Projects/ProjectCarousel.tsx
 "use client";
 
-import {
-	motion,
-	useInView,
-	type PanInfo,
-	type Transition,
-} from "motion/react";
+import { motion, type PanInfo, type Transition, useInView } from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { CarouselArrowIcon } from "@/public/icons/IconComponents";

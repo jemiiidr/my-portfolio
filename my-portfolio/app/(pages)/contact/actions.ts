@@ -1,10 +1,7 @@
 "use server";
 
 import { Resend } from "resend";
-import {
-	createOwnerEmailHtml,
-	createSenderAutoReplyHtml,
-} from "@/lib/email";
+import { createOwnerEmailHtml, createSenderAutoReplyHtml } from "@/lib/email";
 import type { ContactFormState, ContactFormValues } from "@/types/contact";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -29,12 +26,7 @@ export async function sendContactMessage(
 		message: getStringValue(formData, "message"),
 	};
 
-	if (
-		!values.name ||
-		!values.email ||
-		!values.subject ||
-		!values.message
-	) {
+	if (!values.name || !values.email || !values.subject || !values.message) {
 		return {
 			status: "error",
 			message: "Please fill out all required fields.",

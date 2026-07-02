@@ -123,11 +123,7 @@ export default function ProjectsPageClient({
 									))}
 								</motion.div>
 							) : (
-								<motion.div
-									key="list"
-									layout
-									className="mt-12 space-y-28"
-								>
+								<motion.div key="list" layout className="mt-12 space-y-28">
 									{filteredProjects.map((project) => (
 										<motion.div layout key={project.slug}>
 											<ProjectCard project={project} view={view} />

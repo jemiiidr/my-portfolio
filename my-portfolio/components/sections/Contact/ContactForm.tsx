@@ -19,10 +19,7 @@ const initialState: ContactFormState = {
 };
 
 export default function ContactForm() {
-	const [state, formAction] = useActionState(
-		sendContactMessage,
-		initialState,
-	);
+	const [state, formAction] = useActionState(sendContactMessage, initialState);
 
 	const [subjectValue, setSubjectValue] = useState("");
 
@@ -35,11 +32,7 @@ export default function ContactForm() {
 			action={formAction}
 			className="contact-reveal mt-10 max-w-xl space-y-8"
 		>
-			<ContactField
-				label="Name"
-				name="name"
-				defaultValue={state.values.name}
-			/>
+			<ContactField label="Name" name="name" defaultValue={state.values.name} />
 
 			<div>
 				<label className="group relative block">
@@ -85,9 +78,7 @@ export default function ContactForm() {
 			{state.message && (
 				<p
 					className={`text-sm font-bold ${
-						state.status === "success"
-							? "text-logic"
-							: "text-muted-cream"
+						state.status === "success" ? "text-logic" : "text-muted-cream"
 					}`}
 				>
 					{state.message}

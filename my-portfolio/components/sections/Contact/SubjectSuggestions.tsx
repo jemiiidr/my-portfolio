@@ -23,8 +23,7 @@ export default function SubjectSuggestions({
 				const suggestionValue = suggestion.value.toLowerCase();
 
 				const isMatched =
-					normalizedValue.length > 0 &&
-					suggestionValue === normalizedValue;
+					normalizedValue.length > 0 && suggestionValue === normalizedValue;
 
 				return (
 					<button

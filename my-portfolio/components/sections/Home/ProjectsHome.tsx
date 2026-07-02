@@ -124,7 +124,8 @@ export default function ProjectsHome() {
 
 				<p className="mx-auto mt-5 max-w-xl text-sm font-medium leading-relaxed text-muted-cream">
 					Every project begins with curiosity and ends with purpose—whether
-					through thoughtful design, scalable software, or emerging technologies.
+					through thoughtful design, scalable software, or emerging
+					technologies.
 				</p>
 			</motion.div>
 

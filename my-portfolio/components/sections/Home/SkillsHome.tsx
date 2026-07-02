@@ -84,8 +84,8 @@ export default function SkillsHome() {
 				</h2>
 
 				<p className="mx-auto mt-5 max-w-xl text-sm font-medium leading-relaxed text-muted-cream md:text-base">
-					A toolkit of technologies, frameworks and concepts I have used to build
-					modern and impactful solutions.
+					A toolkit of technologies, frameworks and concepts I have used to
+					build modern and impactful solutions.
 				</p>
 			</motion.div>
 

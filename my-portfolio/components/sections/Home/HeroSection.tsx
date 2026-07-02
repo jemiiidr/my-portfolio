@@ -1,7 +1,5 @@
 "use client";
 
-import type { PointerEvent, ReactNode } from "react";
-import { useEffect, useState } from "react";
 import {
 	motion,
 	useMotionTemplate,
@@ -9,6 +7,8 @@ import {
 	useSpring,
 	type Variants,
 } from "motion/react";
+import type { PointerEvent, ReactNode } from "react";
+import { useEffect, useState } from "react";
 
 const typewriterWords = ["CREATE.", "THINK.", "THRIVE."] as const;
 
@@ -32,15 +32,7 @@ const titleLineVariants: Variants = {
 	}),
 };
 
-function HeroTitleContent({
-	variant,
-	onTextEnter,
-	onTextLeave,
-}: {
-	variant: "base" | "highlight";
-	onTextEnter?: () => void;
-	onTextLeave?: () => void;
-}) {
+function HeroTitleContent({ variant }: { variant: "base" | "highlight" }) {
 	const isBase = variant === "base";
 	const heartClassName = isBase ? "text-heart" : "text-cream";
 	const logicClassName = isBase ? "text-logic" : "text-cream";
@@ -58,30 +50,24 @@ function HeroTitleContent({
 
 	return (
 		<>
-			{lines.map((line, index) =>
-				isBase ? (
+			{lines.map((line, index) => {
+				const lineKey = String(line);
+
+				return isBase ? (
 					<motion.span
-						key={index}
+						key={lineKey}
 						custom={index}
 						variants={titleLineVariants}
-						initial="hidden"
-						animate="visible"
 						className="block"
 					>
-						<span
-							className="inline-block"
-							onPointerEnter={onTextEnter}
-							onPointerLeave={onTextLeave}
-						>
-							{line}
-						</span>
+						{line}
 					</motion.span>
 				) : (
-					<span key={index} className="block">
+					<span key={lineKey} className="block">
 						{line}
 					</span>
-				),
-			)}
+				);
+			})}
 		</>
 	);
 }
@@ -115,7 +101,7 @@ export default function HeroSection() {
 	const [wordIndex, setWordIndex] = useState(0);
 	const [isDeleting, setIsDeleting] = useState(false);
 	const [showIntroTooltip, setShowIntroTooltip] = useState(true);
-	const [isTextHovered, setIsTextHovered] = useState(false);
+	const [isTextHovered, _setIsTextHovered] = useState(false);
 
 	const dottedMask = useMotionTemplate`radial-gradient(circle ${smoothCursorRadius}px at ${smoothCursorX}px ${smoothCursorY}px, black 0%, black 98%, transparent 100%)`;
 
@@ -256,11 +242,7 @@ export default function HeroSection() {
 
 				<div data-hero-title className="relative">
 					<div className="text-[clamp(3.2rem,17vw,9.25rem)] font-black uppercase leading-[0.9] tracking-[-0.07em] sm:text-[clamp(4.5rem,12vw,9.25rem)] md:leading-[0.87] md:tracking-[-0.075em]">
-						<HeroTitleContent
-							variant="base"
-							onTextEnter={() => setIsTextHovered(true)}
-							onTextLeave={() => setIsTextHovered(false)}
-						/>
+						<HeroTitleContent variant="base" />
 					</div>
 
 					<motion.div
