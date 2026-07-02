@@ -14,6 +14,7 @@ export const metadata: Metadata = {
 		description:
 			"A modern developer portfolio homepage built with Next.js and Tailwind.",
 		type: "website",
+		images: ["/metadata-img.png"],
 	},
 };
 
