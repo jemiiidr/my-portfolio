@@ -1,4 +1,3 @@
-// src/app/projects/[slug]/page.tsx
 import { notFound } from "next/navigation";
 import ProjectCarousel from "@/components/sections/Projects/ProjectCarousel";
 import ProjectComments from "@/components/sections/Projects/ProjectComments";

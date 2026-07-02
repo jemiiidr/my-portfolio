@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Red_Hat_Text } from "next/font/google";
+import SmoothScroll from "@/components/effects/SmoothScroll";
+import { ThemeProvider } from "@/components/effects/ThemeProvider";
 import Navbar from "@/components/layout/Navbar";
 import "./globals.css";
-import SmoothScroll from "@/components/effects/SmoothScroll";
 
 const redHatText = Red_Hat_Text({
 	subsets: ["latin"],
@@ -21,19 +22,19 @@ export const metadata: Metadata = {
 	},
 };
 
-interface RootLayoutProps {
-	children: React.ReactNode;
-}
-
-export default function RootLayout({ children }: Readonly<RootLayoutProps>) {
+export default function RootLayout({
+	children,
+}: Readonly<{ children: React.ReactNode }>) {
 	return (
-		<html lang="en">
+		<html lang="en" suppressHydrationWarning>
 			<body
-				className={`${redHatText.variable} bg-blk1 font-sans text-cream max-w-screen overflow-x-hidden`}
+				className={`${redHatText.variable} max-w-screen overflow-x-hidden bg-background font-sans text-foreground`}
 			>
-				<SmoothScroll />
-				<Navbar />
-				{children}
+				<ThemeProvider>
+					<SmoothScroll />
+					<Navbar />
+					{children}
+				</ThemeProvider>
 			</body>
 		</html>
 	);

@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+	/* DARK MODE DEFAULT */
 	--background: #1c1b1a;
 	--foreground: #e8ddca;
 
@@ -14,6 +15,23 @@
 	--heart: #d34f83;
 	--logic: #ec1164;
 	--tech-icon-bg: #3b3b3b;
+}
+
+/* LIGHT MODE */
+html.light {
+	--background: #e8ddca;
+	--foreground: #1c1b1a;
+
+	--blk1: #e8ddca;
+	--blk2: #f4eadb;
+	--card: #f7efe3;
+	--card-border: #d6c8b8;
+
+	--cream: #1c1b1a;
+	--muted-cream: #6f665c;
+	--heart: #b83f72;
+	--logic: #ec1164;
+	--tech-icon-bg: #d8cbbb;
 }
 
 @theme {
@@ -42,8 +60,6 @@
 	--animate-contact-type:
 		contact-type 1.3s steps(8) 700ms both, contact-caret 700ms steps(1) infinite;
 }
-
-
 
 html {
 	scroll-behavior: smooth;
@@ -105,8 +121,6 @@ body {
 	}
 }
 
-
-
 /* TAG COMBOBOX SCROLLBAR */
 .tag-combobox-scrollbar {
 	scrollbar-width: thin;
@@ -131,7 +145,7 @@ body {
 	background: var(--heart);
 }
 
-/* For autofill on contact form */
+/* For autofill on contact form remove styling */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
@@ -144,7 +158,6 @@ textarea:-webkit-autofill:focus {
 	transition: background-color 9999s ease-in-out 0s;
 }
 
-
 @keyframes loader-fade {
 	from {
 		opacity: 0;
@@ -156,3 +169,19 @@ textarea:-webkit-autofill:focus {
 		transform: translateY(0) scale(1);
 	}
 }
+
+/* For light/dark mode toggle circular masking*/
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+	z-index: 9999;
+}
+
+::view-transition-old(root) {
+	z-index: 1;
+}
+/* ************************* */
