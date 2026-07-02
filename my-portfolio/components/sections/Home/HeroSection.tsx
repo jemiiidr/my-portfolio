@@ -7,7 +7,7 @@ import {
 	useSpring,
 	type Variants,
 } from "motion/react";
-import type { PointerEvent, ReactNode } from "react";
+import type { PointerEvent } from "react";
 import { useEffect, useState } from "react";
 
 const typewriterWords = ["CREATE.", "THINK.", "THRIVE."] as const;
@@ -34,40 +34,54 @@ const titleLineVariants: Variants = {
 
 function HeroTitleContent({ variant }: { variant: "base" | "highlight" }) {
 	const isBase = variant === "base";
-	const heartClassName = isBase ? "text-heart" : "text-cream";
-	const logicClassName = isBase ? "text-logic" : "text-cream";
 
-	const lines: ReactNode[] = [
-		"Designing",
-		<>
-			With <span className={heartClassName}>Heart.</span>
-		</>,
-		"Building",
-		<>
-			With <span className={logicClassName}>Logic.</span>
-		</>,
+	const lines = [
+		{
+			id: "designing",
+			content: "Designing",
+		},
+		{
+			id: "with-heart",
+			content: (
+				<>
+					With{" "}
+					<span className={isBase ? "text-heart" : "text-cream"}>Heart.</span>
+				</>
+			),
+		},
+		{
+			id: "building",
+			content: "Building",
+		},
+		{
+			id: "with-logic",
+			content: (
+				<>
+					With{" "}
+					<span className={isBase ? "text-logic" : "text-cream"}>Logic.</span>
+				</>
+			),
+		},
 	];
 
 	return (
 		<>
-			{lines.map((line, index) => {
-				const lineKey = String(line);
-
-				return isBase ? (
+			{lines.map((line, index) =>
+				isBase ? (
 					<motion.span
-						key={lineKey}
+						key={line.id}
 						custom={index}
 						variants={titleLineVariants}
 						className="block"
 					>
-						{line}
+						{line.content}
 					</motion.span>
 				) : (
-					<span key={lineKey} className="block">
-						{line}
+					<span key={line.id} className="block">
+						{line.content}
 					</span>
-				);
-			})}
+				),
+			)}
 		</>
 	);
 }
@@ -101,16 +115,10 @@ export default function HeroSection() {
 	const [wordIndex, setWordIndex] = useState(0);
 	const [isDeleting, setIsDeleting] = useState(false);
 	const [showIntroTooltip, setShowIntroTooltip] = useState(true);
-	const [isTextHovered, _setIsTextHovered] = useState(false);
 
 	const dottedMask = useMotionTemplate`radial-gradient(circle ${smoothCursorRadius}px at ${smoothCursorX}px ${smoothCursorY}px, black 0%, black 98%, transparent 100%)`;
 
 	const titleMask = useMotionTemplate`radial-gradient(circle ${smoothTitleRadius}px at ${smoothTitleX}px ${smoothTitleY}px, black 0%, black 98%, transparent 100%)`;
-
-	useEffect(() => {
-		cursorRadius.set(isTextHovered ? 128 : 51.2);
-		titleRadius.set(isTextHovered ? 128 : 0);
-	}, [cursorRadius, titleRadius, isTextHovered]);
 
 	useEffect(() => {
 		const tooltipTimeout = window.setTimeout(() => {
@@ -167,14 +175,22 @@ export default function HeroSection() {
 
 		const titleElement = section.querySelector("[data-hero-title]");
 
-		if (!(titleElement instanceof HTMLElement)) {
-			return;
-		}
+		if (!(titleElement instanceof HTMLElement)) return;
 
 		const titleRect = titleElement.getBoundingClientRect();
 
 		titleX.set(event.clientX - titleRect.left);
 		titleY.set(event.clientY - titleRect.top);
+	}
+
+	function handleTitlePointerEnter() {
+		cursorRadius.set(128);
+		titleRadius.set(128);
+	}
+
+	function handleTitlePointerLeave() {
+		cursorRadius.set(51.2);
+		titleRadius.set(0);
 	}
 
 	return (
@@ -198,7 +214,7 @@ export default function HeroSection() {
 				aria-hidden="true"
 				className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(circle,var(--cream)_1px,transparent_1px)] bg-size-[1rem_1rem] md:block"
 				initial={{ opacity: 0 }}
-				animate={{ opacity: isTextHovered ? 0.3 : 0.22 }}
+				animate={{ opacity: 0.22 }}
 				transition={{ duration: 0.16 }}
 				style={{
 					WebkitMaskImage: dottedMask,
@@ -240,7 +256,12 @@ export default function HeroSection() {
 					Jamie Del Rosario
 				</motion.p>
 
-				<div data-hero-title className="relative">
+				<div
+					data-hero-title
+					className="relative"
+					onPointerEnter={handleTitlePointerEnter}
+					onPointerLeave={handleTitlePointerLeave}
+				>
 					<div className="text-[clamp(3.2rem,17vw,9.25rem)] font-black uppercase leading-[0.9] tracking-[-0.07em] sm:text-[clamp(4.5rem,12vw,9.25rem)] md:leading-[0.87] md:tracking-[-0.075em]">
 						<HeroTitleContent variant="base" />
 					</div>
@@ -249,7 +270,7 @@ export default function HeroSection() {
 						aria-hidden="true"
 						className="pointer-events-none absolute inset-0 text-[clamp(3.2rem,17vw,9.25rem)] font-black uppercase leading-[0.9] tracking-[-0.07em] text-logic sm:text-[clamp(4.5rem,12vw,9.25rem)] md:leading-[0.87] md:tracking-[-0.075em]"
 						initial={{ opacity: 0 }}
-						animate={{ opacity: isTextHovered ? 1 : 0 }}
+						animate={{ opacity: 1 }}
 						transition={{ duration: 0.12 }}
 						style={{
 							WebkitMaskImage: titleMask,
