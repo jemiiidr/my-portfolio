@@ -19,11 +19,11 @@
 
 /* LIGHT MODE */
 html.light {
-	--background: #e8ddca;
+	--background: #f4eadb;
 	--foreground: #1c1b1a;
 
-	--blk1: #e8ddca;
-	--blk2: #f4eadb;
+	--blk1: #f4eadb;
+	--blk2: #e8ddca;
 	--card: #f7efe3;
 	--card-border: #d6c8b8;
 
