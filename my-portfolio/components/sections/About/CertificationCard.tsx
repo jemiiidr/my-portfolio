@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import Link from "next/link";
-import type { Certification } from "@/types/certification";
+import type { Certification } from "@/types/certifications";
 
 type CertificationCardProps = {
 	certification: Certification;
