@@ -8,7 +8,7 @@ export const projects: Project[] = [
 		description:
 			"Implemented REST APIs for client-server communication and WebSockets for real-time queue updates, with an integrated payment gateway and database support.",
 
-		thumbnailSrc: "/projects/brevecoffee.png",
+		thumbnailSrc: "/projects/brevecoffee/brevecoffee.png",
 		thumbnailAlt: "Breve Coffee WebApp preview",
 
 		images: [
