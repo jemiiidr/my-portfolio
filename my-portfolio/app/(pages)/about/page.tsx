@@ -45,16 +45,14 @@ const backgroundItems = [
 		title: "J.A.C. Research and Development for IT",
 		meta: "Freelance  |  Feb - Mar 2026",
 		role: "UI / UX Designer / Frontend Developer",
-		description:
-			"Designed wireframes, mockups, and user interface layouts for a responsive dance studio booking website, focusing on accessibility and user-friendly design. Developed the front end using Angular and TypeScript, transforming design concepts into responsive and functional web pages.",
+		description: "Designed wireframes, mockups, and user interface layouts for a responsive dance studio booking website, focusing on accessibility and user-friendly design. Developed the front end using Angular and TypeScript, transforming design concepts into responsive and functional web pages.",
 	},
 	{
 		year: "2026",
 		title: "Stratpoint Technologies",
 		meta: "Internship  |  Feb - Mar 2026",
 		role: "Software Engineer Intern",
-		description:
-			"Built and maintained web applications, including a personal portfolio, blog platform, and Kanban board, using Next.js, React, TypeScript, Tailwind CSS, Neon, Clerk, and Vercel. Developed new features, resolved bugs, and optimized application performance while improving usability and the overall user experience.",
+		description: "Built and maintained web applications, including a personal portfolio, blog platform, and Kanban board, using Next.js, React, TypeScript, Tailwind CSS, Neon, Clerk, and Vercel. Developed new features, resolved bugs, and optimized application performance while improving usability and the overall user experience.",
 	},
 ];
 
@@ -104,7 +102,7 @@ export default function AboutPage() {
 							duration: 1,
 							ease: [0.22, 1, 0.36, 1],
 						}}
-						className="mx-auto grid size-[min(72vw,22rem)] place-items-center rounded-full bg-logic md:size-[24rem] lg:size-[28rem]"
+						className="mx-auto grid size-[min(72vw,22rem)] place-items-center rounded-full bg-logic md:size-96 lg:size-112"
 					>
 						<Image
 							src="/jamie.png"
