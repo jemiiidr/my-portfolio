@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import AboutHome from "@/components/sections/Home/AboutHome";
+// import AboutHome from "@/components/sections/Home/AboutHome";
 import ConnectHome from "@/components/sections/Home/ConnectHome";
 import HeroSection from "@/components/sections/Home/HeroSection";
+import HomeDeveloperReveal from "@/components/sections/Home/HomeDeveloperReveal";
 import ProjectsHome from "@/components/sections/Home/ProjectsHome";
 import SkillsHome from "@/components/sections/Home/SkillsHome";
 
@@ -22,7 +23,8 @@ export default function HomePage() {
 	return (
 		<main>
 			<HeroSection />
-			<AboutHome />
+			<HomeDeveloperReveal />
+			{/* <AboutHome /> */}
 			<SkillsHome />
 			<ProjectsHome />
 			<ConnectHome />

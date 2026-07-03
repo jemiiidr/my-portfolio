@@ -30,7 +30,7 @@ export default function ContactForm() {
 	return (
 		<form
 			action={formAction}
-			className="contact-reveal mt-10 max-w-xl space-y-8"
+			className="contact-reveal mx-auto mt-10 w-full max-w-xl space-y-8 text-left"
 		>
 			<ContactField label="Name" name="name" defaultValue={state.values.name} />
 

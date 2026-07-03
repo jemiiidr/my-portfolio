@@ -1,7 +1,7 @@
 "use server";
 
 import { Resend } from "resend";
-import { createOwnerEmailHtml, createSenderAutoReplyHtml } from "@/lib/email";
+import { createOwnerEmailHtml } from "@/lib/email";
 import type { ContactFormState, ContactFormValues } from "@/types/contact";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -72,22 +72,24 @@ export async function sendContactMessage(
 			};
 		}
 
-		const senderEmail = await resend.emails.send({
-			from,
-			to: values.email,
-			subject: "Thank you for contacting me!",
-			html: createSenderAutoReplyHtml(values),
-		});
-
-		if (senderEmail.error) {
-			console.error(senderEmail.error);
-
-			return {
-				status: "error",
-				message: senderEmail.error.message,
-				values,
-			};
-		}
+		// Auto-reply is disabled for now because Resend requires a verified domain
+		//
+		// const senderEmail = await resend.emails.send({
+		// 	from,
+		// 	to: values.email,
+		// 	subject: "Thank you for contacting me!",
+		// 	html: createSenderAutoReplyHtml(values),
+		// });
+		//
+		// if (senderEmail.error) {
+		// 	console.error(senderEmail.error);
+		//
+		// 	return {
+		// 		status: "error",
+		// 		message: senderEmail.error.message,
+		// 		values,
+		// 	};
+		// }
 
 		return {
 			status: "success",

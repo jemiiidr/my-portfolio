@@ -206,7 +206,7 @@ export default function ProjectsHome() {
 					</motion.div>
 				</div>
 
-				<div className="space-y-48 md:space-y-60">
+				<div className="space-y-10 sm:space-y-10 md:space-y-10 lg:space-y-60">
 					{projects.map((project, index) => {
 						const side = index % 2 === 0 ? "right" : "left";
 

@@ -1,5 +1,8 @@
 "use client";
 
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
 	motion,
 	useMotionTemplate,
@@ -8,7 +11,10 @@ import {
 	type Variants,
 } from "motion/react";
 import type { PointerEvent } from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import HomeDeveloperReveal from "./HomeDeveloperReveal";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const typewriterWords = ["CREATE.", "THINK.", "THRIVE."] as const;
 
@@ -36,10 +42,7 @@ function HeroTitleContent({ variant }: { variant: "base" | "highlight" }) {
 	const isBase = variant === "base";
 
 	const lines = [
-		{
-			id: "designing",
-			content: "Designing",
-		},
+		{ id: "designing", content: "Designing" },
 		{
 			id: "with-heart",
 			content: (
@@ -49,10 +52,7 @@ function HeroTitleContent({ variant }: { variant: "base" | "highlight" }) {
 				</>
 			),
 		},
-		{
-			id: "building",
-			content: "Building",
-		},
+		{ id: "building", content: "Building" },
 		{
 			id: "with-logic",
 			content: (
@@ -87,6 +87,9 @@ function HeroTitleContent({ variant }: { variant: "base" | "highlight" }) {
 }
 
 export default function HeroSection() {
+	const sectionRef = useRef<HTMLElement>(null);
+	const heroContentRef = useRef<HTMLDivElement>(null);
+
 	const cursorX = useMotionValue(0);
 	const cursorY = useMotionValue(0);
 	const gridX = useMotionValue(0);
@@ -102,10 +105,12 @@ export default function HeroSection() {
 	const smoothGridY = useSpring(gridY, { stiffness: 180, damping: 30 });
 	const smoothTitleX = useSpring(titleX, { stiffness: 420, damping: 45 });
 	const smoothTitleY = useSpring(titleY, { stiffness: 420, damping: 45 });
+
 	const smoothCursorRadius = useSpring(cursorRadius, {
 		stiffness: 280,
 		damping: 32,
 	});
+
 	const smoothTitleRadius = useSpring(titleRadius, {
 		stiffness: 280,
 		damping: 32,
@@ -119,6 +124,101 @@ export default function HeroSection() {
 	const dottedMask = useMotionTemplate`radial-gradient(circle ${smoothCursorRadius}px at ${smoothCursorX}px ${smoothCursorY}px, black 0%, black 98%, transparent 100%)`;
 
 	const titleMask = useMotionTemplate`radial-gradient(circle ${smoothTitleRadius}px at ${smoothTitleX}px ${smoothTitleY}px, black 0%, black 98%, transparent 100%)`;
+
+	useGSAP(
+		() => {
+			if (!sectionRef.current || !heroContentRef.current) return;
+
+			const tl = gsap.timeline({
+				scrollTrigger: {
+					trigger: sectionRef.current,
+					start: "top top",
+					end: "+=320%",
+					scrub: 1,
+					pin: true,
+					anticipatePin: 1,
+					invalidateOnRefresh: true,
+				},
+			});
+
+			tl.to(heroContentRef.current, {
+				scale: 1.15,
+				opacity: 0,
+				filter: "blur(10px)",
+				duration: 0.8,
+				ease: "power2.inOut",
+			})
+				.fromTo(
+					".developer-image",
+					{
+						y: "120vh",
+						rotateY: -540,
+						scale: 0.65,
+						opacity: 0,
+					},
+					{
+						y: 0,
+						rotateY: 0,
+						scale: 1,
+						opacity: 1,
+						duration: 1.35,
+						ease: "power3.out",
+					},
+					"-=0.35",
+				)
+				.fromTo(
+					".developer-letter",
+					{
+						yPercent: 120,
+						opacity: 0,
+					},
+					{
+						yPercent: 0,
+						opacity: 1,
+						stagger: 0.045,
+						duration: 0.7,
+						ease: "power3.out",
+					},
+					"-=0.45",
+				)
+				.fromTo(
+					".developer-desc",
+					{
+						x: -32,
+						opacity: 0,
+						filter: "blur(8px)",
+					},
+					{
+						x: 0,
+						opacity: 1,
+						filter: "blur(0px)",
+						duration: 0.75,
+						ease: "power3.out",
+					},
+					"-=0.25",
+				)
+				.fromTo(
+					".developer-tag",
+					{
+						x: 48,
+						rotate: -8,
+						opacity: 0,
+						filter: "blur(6px)",
+					},
+					{
+						x: 0,
+						rotate: 0,
+						opacity: 1,
+						filter: "blur(0px)",
+						stagger: 0.12,
+						duration: 0.7,
+						ease: "back.out(1.6)",
+					},
+					"-=0.45",
+				);
+		},
+		{ scope: sectionRef },
+	);
 
 	useEffect(() => {
 		const tooltipTimeout = window.setTimeout(() => {
@@ -195,7 +295,8 @@ export default function HeroSection() {
 
 	return (
 		<section
-			className="relative grid min-h-svh w-full place-items-center overflow-hidden bg-blk1 px-5 py-24 text-center text-cream sm:px-6 sm:py-28 md:min-h-screen md:py-32"
+			ref={sectionRef}
+			className="relative h-svh w-full overflow-hidden bg-blk1 text-cream"
 			onPointerMove={handlePointerMove}
 		>
 			<motion.div
@@ -246,60 +347,67 @@ export default function HeroSection() {
 				</motion.span>
 			</motion.div>
 
-			<div className="relative z-10 mx-auto w-full max-w-6xl">
-				<motion.p
-					className="mb-6 text-xs font-medium uppercase tracking-[0.32em] text-muted-cream sm:mb-7 sm:text-sm md:mb-8 md:text-xl md:tracking-[0.42em]"
-					initial={{ opacity: 0, y: 16 }}
-					animate={{ opacity: 1, y: 0 }}
-					transition={{ duration: 1, ease: "easeOut" }}
-				>
-					Jamie Del Rosario
-				</motion.p>
+			<div
+				ref={heroContentRef}
+				className="relative z-10 grid h-full w-full place-items-center px-5 py-12 text-center sm:px-6 sm:py-16 md:py-20"
+			>
+				<div className="mx-auto w-full max-w-6xl">
+					<motion.p
+						className="mb-6 text-xs font-medium uppercase tracking-[0.32em] text-muted-cream sm:mb-7 sm:text-sm md:mb-8 md:text-xl md:tracking-[0.42em]"
+						initial={{ opacity: 0, y: 16 }}
+						animate={{ opacity: 1, y: 0 }}
+						transition={{ duration: 1, ease: "easeOut" }}
+					>
+						Jamie Del Rosario
+					</motion.p>
 
-				<div
-					data-hero-title
-					className="relative"
-					onPointerEnter={handleTitlePointerEnter}
-					onPointerLeave={handleTitlePointerLeave}
-				>
-					<div className="text-[clamp(3.2rem,17vw,9.25rem)] font-black uppercase leading-[0.9] tracking-[-0.07em] sm:text-[clamp(4.5rem,12vw,9.25rem)] md:leading-[0.87] md:tracking-[-0.075em]">
-						<HeroTitleContent variant="base" />
+					<div
+						data-hero-title
+						className="relative"
+						onPointerEnter={handleTitlePointerEnter}
+						onPointerLeave={handleTitlePointerLeave}
+					>
+						<div className="text-[clamp(3.2rem,17vw,9.25rem)] font-black uppercase leading-[0.9] tracking-[-0.07em] sm:text-[clamp(4.5rem,12vw,9.25rem)] md:leading-[0.87] md:tracking-[-0.075em]">
+							<HeroTitleContent variant="base" />
+						</div>
+
+						<motion.div
+							aria-hidden="true"
+							className="pointer-events-none absolute inset-0 text-[clamp(3.2rem,17vw,9.25rem)] font-black uppercase leading-[0.9] tracking-[-0.07em] text-logic sm:text-[clamp(4.5rem,12vw,9.25rem)] md:leading-[0.87] md:tracking-[-0.075em]"
+							initial={{ opacity: 0 }}
+							animate={{ opacity: 1 }}
+							transition={{ duration: 0.12 }}
+							style={{
+								WebkitMaskImage: titleMask,
+								maskImage: titleMask,
+							}}
+						>
+							<HeroTitleContent variant="highlight" />
+						</motion.div>
 					</div>
 
-					<motion.div
-						aria-hidden="true"
-						className="pointer-events-none absolute inset-0 text-[clamp(3.2rem,17vw,9.25rem)] font-black uppercase leading-[0.9] tracking-[-0.07em] text-logic sm:text-[clamp(4.5rem,12vw,9.25rem)] md:leading-[0.87] md:tracking-[-0.075em]"
-						initial={{ opacity: 0 }}
-						animate={{ opacity: 1 }}
-						transition={{ duration: 0.12 }}
-						style={{
-							WebkitMaskImage: titleMask,
-							maskImage: titleMask,
-						}}
+					<motion.p
+						className="mt-7 text-xs font-medium uppercase tracking-[0.32em] text-muted-cream sm:mt-8 sm:text-sm md:mt-10 md:text-xl md:tracking-[0.42em]"
+						initial={{ opacity: 0, y: 16 }}
+						animate={{ opacity: 1, y: 0 }}
+						transition={{ duration: 0.7, delay: 0.82, ease: "easeOut" }}
 					>
-						<HeroTitleContent variant="highlight" />
-					</motion.div>
+						<span>{displayedWord}</span>
+
+						<motion.span
+							className="ml-[0.2em] inline-block h-[1em] w-[0.08em] translate-y-[0.15em] bg-logic"
+							animate={{ opacity: [1, 1, 0, 0, 1] }}
+							transition={{
+								duration: 0.8,
+								repeat: Number.POSITIVE_INFINITY,
+								ease: "linear",
+							}}
+						/>
+					</motion.p>
 				</div>
-
-				<motion.p
-					className="mt-7 text-xs font-medium uppercase tracking-[0.32em] text-muted-cream sm:mt-8 sm:text-sm md:mt-10 md:text-xl md:tracking-[0.42em]"
-					initial={{ opacity: 0, y: 16 }}
-					animate={{ opacity: 1, y: 0 }}
-					transition={{ duration: 0.7, delay: 0.82, ease: "easeOut" }}
-				>
-					<span>{displayedWord}</span>
-
-					<motion.span
-						className="ml-[0.2em] inline-block h-[1em] w-[0.08em] translate-y-[0.15em] bg-logic"
-						animate={{ opacity: [1, 1, 0, 0, 1] }}
-						transition={{
-							duration: 0.8,
-							repeat: Number.POSITIVE_INFINITY,
-							ease: "linear",
-						}}
-					/>
-				</motion.p>
 			</div>
+
+			<HomeDeveloperReveal />
 		</section>
 	);
 }

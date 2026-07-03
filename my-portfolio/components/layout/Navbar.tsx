@@ -143,7 +143,7 @@ export default function Navbar() {
 				/>
 
 				<div
-					className={`absolute right-7 top-24 w-[min(18rem,calc(100vw-3.5rem))] origin-top-right rounded-[2rem] border border-card-border bg-card p-4 text-cream shadow-2xl transition-all duration-500 ${
+					className={`absolute right-7 top-24 w-[min(18rem,calc(100vw-3.5rem))] origin-top-right rounded-4xl border border-card-border bg-card p-4 text-cream shadow-2xl transition-all duration-500 ${
 						isMenuOpen
 							? "translate-y-0 scale-100 opacity-100"
 							: "-translate-y-4 scale-75 opacity-0"

@@ -11,6 +11,7 @@ const redHatText = Red_Hat_Text({
 });
 
 export const metadata: Metadata = {
+	metadataBase: new URL("http://localhost:3000"),
 	title: "Jamie Del Rosario | Portfolio",
 	description:
 		"A modern developer portfolio built with Next.js, React, TypeScript, Tailwind, GSAP, and Three.js.",

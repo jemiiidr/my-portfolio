@@ -5,7 +5,7 @@ export default function ConnectHome() {
 	return (
 		<section
 			id="contact"
-			className="relative overflow-hidden bg-blk2 px-6 py-28 text-cream md:px-10"
+			className="relative overflow-hidden bg-blk2 px-6 pb-18 text-cream md:px-10"
 		>
 			<div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-[1fr_24rem] lg:items-start">
 				<div>
@@ -58,6 +58,9 @@ export default function ConnectHome() {
 						</div>
 					))}
 				</div>
+			</div>
+			<div className="mx-auto mt-20 max-w-7xl text-xs font-medium uppercase tracking-[0.25em] text-muted-cream">
+				© 2026 Jamie Del Rosario. All rights reserved.
 			</div>
 		</section>
 	);
