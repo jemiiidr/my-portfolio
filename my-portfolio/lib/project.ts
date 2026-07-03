@@ -17,11 +17,11 @@ export const projects: Project[] = [
 				alt: "Breve Coffee WebApp preview",
 			},
 			{
-				src: "/projects/brevecoffee/test1.jpg",
+				src: "/projects/brevecoffee/breve2.png",
 				alt: "Image 2",
 			},
 			{
-				src: "/projects/brevecoffee/test2.jpg",
+				src: "/projects/brevecoffee/breve3.png",
 				alt: "iamge 3",
 			},
 		],
