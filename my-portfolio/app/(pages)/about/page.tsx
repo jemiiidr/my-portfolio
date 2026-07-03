@@ -51,7 +51,7 @@ const backgroundItems = [
 	{
 		year: "2026",
 		title: "Stratpoint Technologies",
-		meta: "Internship  |  Feb - Mar 2026",
+		meta: "Internship  |  Jun 2026 - Present",
 		role: "Software Engineer Intern",
 		description:
 			"Built and maintained web applications, including a personal portfolio, blog platform, and Kanban board, using Next.js, React, TypeScript, Tailwind CSS, Neon, Clerk, and Vercel. Developed new features, resolved bugs, and optimized application performance while improving usability and the overall user experience.",
