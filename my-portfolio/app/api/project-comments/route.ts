@@ -1,25 +1,17 @@
-// src/app/api/project-comments/route.ts
-import { promises as fs } from "node:fs";
-import path from "node:path";
 import { NextResponse } from "next/server";
 import type { ProjectComment } from "@/types/comment";
 
-const commentsPath = path.join(process.cwd(), "lib/project-comments.json");
+const globalForComments = globalThis as unknown as {
+	projectComments?: ProjectComment[];
+};
 
-async function readComments(): Promise<ProjectComment[]> {
-	const file = await fs.readFile(commentsPath, "utf-8");
-	return JSON.parse(file) as ProjectComment[];
-}
-
-async function writeComments(comments: ProjectComment[]) {
-	await fs.writeFile(commentsPath, JSON.stringify(comments, null, 2));
-}
+globalForComments.projectComments ??= [];
 
 export async function GET(request: Request) {
 	const { searchParams } = new URL(request.url);
 	const projectSlug = searchParams.get("projectSlug");
 
-	const comments = await readComments();
+	const comments = globalForComments.projectComments ?? [];
 
 	return NextResponse.json(
 		projectSlug
@@ -46,10 +38,10 @@ export async function POST(request: Request) {
 		);
 	}
 
-	const comments = await readComments();
-	const updatedComments = [newComment, ...comments];
-
-	await writeComments(updatedComments);
+	globalForComments.projectComments = [
+		newComment,
+		...(globalForComments.projectComments ?? []),
+	];
 
 	return NextResponse.json(newComment);
 }
